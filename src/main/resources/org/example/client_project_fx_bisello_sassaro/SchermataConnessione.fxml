@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="620.0" prefWidth="900.0"
+            style="-fx-background-color: #eef2f6; -fx-font-family: 'Segoe UI', Arial, sans-serif;"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.client_project_fx_bisello_sassaro.TabletClientAppController">
+
+    <padding>
+        <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
+    </padding>
+
+    <top>
+        <VBox spacing="12.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 3);">
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="2.0">
+                    <Label text="POSTAZIONE TABLET SALA"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                    <Label text="Ricerca cucine in rete e accoppiamento tramite Socket"
+                           style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="badgeStato" text="DISACCOPPIATO"
+                       style="-fx-background-color: #fee2e2; -fx-text-fill: #991b1b; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 7 14; -fx-background-radius: 999;"/>
+            </HBox>
+
+            <Separator/>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="Nome Tablet:" style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                <TextField fx:id="nomeTabletField" text="Tablet Sala 1" prefWidth="170.0"
+                           style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 7 10;"/>
+
+                <Label text="ID:" style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                <TextField fx:id="idTabletField" text="TAB-01" prefWidth="110.0"
+                           style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 7 10;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Cerca Cucine ON" onAction="#onCercaCucineClick"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-background-radius: 7; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 3);">
+            <BorderPane.margin>
+                <Insets top="14.0" bottom="14.0"/>
+            </BorderPane.margin>
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+
+            <Label text="Cucine disponibili (seleziona e connettiti)"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+            <ListView fx:id="listaCucineView" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-font-size: 13px;"/>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="Connetti e Chiedi Accoppiamento" onAction="#onRichiediAccoppiamentoClick"
+                        style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 9 16; -fx-background-radius: 7; -fx-cursor: hand;"/>
+
+                <Button text="Disconnetti" onAction="#onDisconnettiClick"
+                        style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b; -fx-font-weight: bold; -fx-padding: 9 14; -fx-background-radius: 7; -fx-cursor: hand;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Doppio click su una cucina per connetterti"
+                       style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="6.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 3);">
+            <padding>
+                <Insets top="12.0" right="16.0" bottom="12.0" left="16.0"/>
+            </padding>
+
+            <Label text="Log / Risposte Cucina"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+
+            <TextArea fx:id="logArea" editable="false" prefHeight="120.0"
+                      style="-fx-control-inner-background: #0f172a; -fx-text-fill: #e2e8f0; -fx-font-family: 'Consolas', monospace; -fx-font-size: 12px; -fx-background-radius: 8;"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="640.0" prefWidth="980.0"
+            style="-fx-background-color: #eef2f6; -fx-font-family: 'Segoe UI', Arial, sans-serif;"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.client_project_fx_bisello_sassaro.MenuOrdineController">
+
+    <padding>
+        <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+    </padding>
+
+    <top>
+        <VBox spacing="12.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12;">
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label text="COMPILAZIONE ORDINE — MENU RISTORANTE"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statoConnessioneLabel" text="Cucina collegata"
+                       style="-fx-background-color: #dcfce7; -fx-text-fill: #166534; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6 12; -fx-background-radius: 999;"/>
+            </HBox>
+
+            <Separator/>
+
+            <HBox alignment="CENTER_LEFT" spacing="16.0">
+                <VBox spacing="4.0">
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label text="Tavolo (n°):"
+                               style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                        <Spinner fx:id="tavoloSpinner" min="1" max="100" initialValue="1" editable="true" prefWidth="95.0"
+                                 style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+                    </HBox>
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="8.0" HBox.hgrow="ALWAYS">
+                    <Label text="Note aggiuntive:"
+                           style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <TextField fx:id="noteField" promptText="Es. Senza glutine, cottura ben cotta..."
+                               HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 7 10;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.54" style="-fx-background-color: transparent;">
+            <BorderPane.margin>
+                <Insets top="14.0" bottom="10.0"/>
+            </BorderPane.margin>
+
+            <VBox spacing="10.0"
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12;">
+                <padding>
+                    <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+                </padding>
+
+                <Label text="Menu Disponibile"
+                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+                <ListView fx:id="menuListView" VBox.vgrow="ALWAYS"
+                          style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-font-size: 13px;"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0"
+                      style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 8 10;">
+                    <Label text="Quantità:"
+                           style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <Spinner fx:id="quantitaSpinner" min="1" max="50" initialValue="1" editable="true" prefWidth="85.0"/>
+                    <Button text="Aggiungi all'Ordine" onAction="#onAggiungiPiattoClick"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 9 14; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10.0"
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12;">
+                <padding>
+                    <Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/>
+                </padding>
+
+                <Label text="Piatti nell'Ordine"
+                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+                <ListView fx:id="ordineListView" VBox.vgrow="ALWAYS"
+                          style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-font-size: 13px;"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Button text="Rimuovi selezionato" onAction="#onRimuoviRigaClick"
+                            style="-fx-background-color: #fee2e2; -fx-text-fill: #991b1b; -fx-font-weight: bold; -fx-padding: 8 12; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="" style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <Label fx:id="totaleLabel" text="€ 0,00"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                </HBox>
+
+                <Button text="Invia Ordine in Cucina" onAction="#onProcediInvioClick"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 11 16; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="messaggioLabel"
+               text="Seleziona un piatto, imposta la quantità e il numero del tavolo (minimo 1)."
+               style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-padding: 4 2 0 2;"/>
+    </bottom>
+
+</BorderPane>
